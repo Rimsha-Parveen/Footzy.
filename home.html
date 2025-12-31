@@ -1,0 +1,771 @@
+{% extends "base.html" %}
+
+{% block title %}Footzy - AI Powered Footfall Analytics & People Counting Solutions{% endblock %}
+
+{% block description %}Footzy AI-powered footfall analytics provides real-time people counting, customer behavior
+insights, and retail intelligence. Increase store conversions by 40% with accurate visitor analytics.{% endblock %}
+{% block og_title %}Footzy - AI Footfall Analytics & People Counting Technology{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-inner container">
+    <!-- LEFT: Text -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">AI Powered Footfall Analytics</p>
+
+      <!-- <h1 class="hero-heading">
+        Footfall. Conversion. Performance.
+        <br />
+        All In Real Time.
+      </h1> -->
+      <h1 class="hero-title mb-3">
+        Footfall. Conversion. Performance.<br>
+        <span class="subline">All In Real Time.</span>
+      </h1>
+
+
+      <p class="hero-subtitle">
+        The Future of Retail Intelligence Starts With Your Camera
+      </p>
+
+      <p class="hero-body">
+        Transform your retail business with AI-powered footfall analytics.
+        Get real-time insights into customer behavior, optimize store layouts,
+        and increase conversion rates with our cutting-edge computer vision
+        technology.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#get-started" class="btn btn-primary">Get Started</a>
+        <!-- <a href="#learn-more" class="btn btn-outline">Learn More</a> -->
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <!-- RIGHT IMAGE: Laptop (bigger) -->
+      <img class="hero-img hero-img-main" src="{{ url_for('static', filename='images/homeimage.jpeg') }}"
+        alt="Footzy Analytics Dashboard" />
+    </div>
+  </div>
+</section>
+
+<!-- AI Footfall Analytics Section -->
+<section class="analytics-section">
+  <div class="analytics-inner container">
+    <!-- LEFT COLUMN: TEXT -->
+    <div class="analytics-content">
+      <h2 class="analytics-heading">AI Powered Footfall Analytics</h2>
+      <p class="analytics-text">Transform Foot Traffic Into Sales Success, Footzy uses cutting-edge AI to accurately
+        count and analyze customer footfall, helping retailers optimize store performance and increase conversion rates
+        by up to 40%.</p>
+      <div class="analytics-actions">
+        <a href="#" class="btn btn-primary">Get Started</a>
+        <!-- <a href="#" class="btn btn-outline">Learn More</a> -->
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: IMAGE -->
+    <div class="analytics-image">
+      <img src="{{ url_for('static', filename='images/analytics-mockup.png') }}" alt="Footzy Analytics Mockup">
+    </div>
+  </div>
+</section>
+
+<!-- Stats Row -->
+<section class="analytics-stats-section">
+  <div class="analytics-stats-row container">
+    <div class="stat-item">
+      <div class="stat-number" data-target="24">/7</div>
+      <div class="stat-label"> Monitoring</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="98">0%</div>
+      <div class="stat-label"> Accuracy Rate</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="50">0%</div>
+      <div class="stat-label"> Conversion Rates</div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Section -->
+<section class="video-section">
+  <div class="video-container container">
+    <div class="video-content">
+      <h2 class="video-heading">See Footzy in Action</h2>
+      <p class="video-text">Watch how our AI-powered analytics transform your retail business with real-time insights
+        and automated customer counting.</p>
+    </div>
+    <div class="video-wrapper">
+      <video class="video-player" autoplay muted loop playsinline
+        poster="{{ url_for('static', filename='images/video-poster.jpg') }}">
+        <source src="{{ url_for('static', filename='videos/footzy-demo.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Built For Every Industry Section -->
+<section id="industries" class="industries-section">
+  <div class="page-container">
+    <h2 class="section-title">Built For Every Industry</h2>
+    <p class="section-subtitle">Our versatile footfall analytics solution adapts to your specific industry needs,
+      providing tailored insights that drive growth and efficiency across various business sectors.</p>
+    <div class="industries-grid">
+      <div class="industries-carousel">
+        <div class="industry-card" data-card-id="retail-stores">
+          <img src="/static/images/industries/retail-stores.png" alt="Retail Stores" class="industry-icon">
+          <h3>Retail Stores</h3>
+          <div class="industry-dropdown">
+            <h4>Retail Analytics Solutions</h4>
+            <ul>
+              <li>Customer footfall tracking and peak hour analysis</li>
+              <li>Store layout optimization based on movement patterns</li>
+              <li>Conversion rate monitoring and improvement insights</li>
+              <li>Staff scheduling based on predicted traffic</li>
+              <li>Marketing campaign effectiveness measurement</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="shopping-malls">
+          <img src="/static/images/industries/shopping-malls.png" alt="Shopping Malls" class="industry-icon">
+          <h3>Shopping Malls</h3>
+          <div class="industry-dropdown">
+            <h4>Mall Management Analytics</h4>
+            <ul>
+              <li>Zone-wise visitor density and popular areas</li>
+              <li>Tenant performance comparison and insights</li>
+              <li>Parking utilization optimization</li>
+              <li>Common area traffic flow analysis</li>
+              <li>Event and promotion impact measurement</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="offices">
+          <img src="/static/images/industries/offices.png" alt="Offices" class="industry-icon">
+          <h3>Offices</h3>
+          <div class="industry-dropdown">
+            <h4>Workplace Optimization</h4>
+            <ul>
+              <li>Space utilization and desk occupancy tracking</li>
+              <li>Meeting room usage patterns and optimization</li>
+              <li>Employee movement and collaboration insights</li>
+              <li>Energy consumption optimization</li>
+              <li>Hybrid work schedule management</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="smart-cities">
+          <img src="/static/images/industries/smart-cities.png" alt="Smart Cities" class="industry-icon">
+          <h3>Smart Cities</h3>
+          <div class="industry-dropdown">
+            <h4>Urban Planning Analytics</h4>
+            <ul>
+              <li>Public space utilization monitoring</li>
+              <li>Pedestrian flow and traffic optimization</li>
+              <li>Public transport usage patterns</li>
+              <li>Tourist behavior and attraction analysis</li>
+              <li>Emergency evacuation route planning</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="food-establishments">
+          <img src="/static/images/industries/food-establishments.png" alt="Food Establishments" class="industry-icon">
+          <h3>Food Establishments</h3>
+          <div class="industry-dropdown">
+            <h4>Restaurant Analytics</h4>
+            <ul>
+              <li>Dining peak hours and table turnover rates</li>
+              <li>Menu popularity analysis</li>
+              <li>Wait time optimization and customer flow</li>
+              <li>Staff performance and service efficiency</li>
+              <li>Customer satisfaction and retention insights</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="supermarkets">
+          <img src="/static/images/industries/supermarkets.png" alt="Supermarkets" class="industry-icon">
+          <h3>Supermarkets</h3>
+          <div class="industry-dropdown">
+            <h4>Grocery Store Analytics</h4>
+            <ul>
+              <li>Aisle traffic patterns and product placement</li>
+              <li>Checkout queue management and optimization</li>
+              <li>Promotional display effectiveness</li>
+              <li>Customer journey and basket analysis</li>
+              <li>Inventory management based on demand patterns</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="universities">
+          <img src="/static/images/industries/universities.png" alt="Universities" class="industry-icon">
+          <h3>Universities</h3>
+          <div class="industry-dropdown">
+            <h4>Campus Analytics</h4>
+            <ul>
+              <li>Library and facility usage monitoring</li>
+              <li>Lecture hall occupancy optimization</li>
+              <li>Student movement patterns on campus</li>
+              <li>Event attendance and engagement tracking</li>
+              <li>Campus safety and security monitoring</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="libraries">
+          <img src="/static/images/industries/libraries.png" alt="Libraries" class="industry-icon">
+          <h3>Libraries</h3>
+          <div class="industry-dropdown">
+            <h4>Library Analytics</h4>
+            <ul>
+              <li>Section-wise visitor density and popular areas</li>
+              <li>Study space utilization and optimization</li>
+              <li>Resource usage patterns and collection management</li>
+              <li>Event and program attendance tracking</li>
+              <li>Peak hours and staffing optimization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="airports">
+          <img src="/static/images/industries/airports.png" alt="Airports" class="industry-icon">
+          <h3>Airports</h3>
+          <div class="industry-dropdown">
+            <h4>Airport Operations Analytics</h4>
+            <ul>
+              <li>Terminal crowd density and flow management</li>
+              <li>Security checkpoint wait time optimization</li>
+              <li>Retail and dining area performance</li>
+              <li>Gate utilization and passenger distribution</li>
+              <li>Staff deployment and resource allocation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="hospitals">
+          <img src="/static/images/industries/hospitals.png" alt="Hospitals" class="industry-icon">
+          <h3>Hospitals</h3>
+          <div class="industry-dropdown">
+            <h4>Healthcare Analytics</h4>
+            <ul>
+              <li>Patient flow and waiting time optimization</li>
+              <li>Emergency room capacity management</li>
+              <li>Visitor and staff movement tracking</li>
+              <li>Facility utilization and resource planning</li>
+              <li>Infection control and safety monitoring</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Duplicate cards for seamless scrolling -->
+        <div class="industry-card" data-card-id="retail-stores">
+          <img src="/static/images/industries/retail-stores.png" alt="Retail Stores" class="industry-icon">
+          <h3>Retail Stores</h3>
+          <div class="industry-dropdown">
+            <h4>Retail Analytics Solutions</h4>
+            <ul>
+              <li>Customer footfall tracking and peak hour analysis</li>
+              <li>Store layout optimization based on movement patterns</li>
+              <li>Conversion rate monitoring and improvement insights</li>
+              <li>Staff scheduling based on predicted traffic</li>
+              <li>Marketing campaign effectiveness measurement</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="shopping-malls">
+          <img src="/static/images/industries/shopping-malls.png" alt="Shopping Malls" class="industry-icon">
+          <h3>Shopping Malls</h3>
+          <div class="industry-dropdown">
+            <h4>Mall Management Analytics</h4>
+            <ul>
+              <li>Zone-wise visitor density and popular areas</li>
+              <li>Tenant performance comparison and insights</li>
+              <li>Parking utilization optimization</li>
+              <li>Common area traffic flow analysis</li>
+              <li>Event and promotion impact measurement</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="offices">
+          <img src="/static/images/industries/offices.png" alt="Offices" class="industry-icon">
+          <h3>Offices</h3>
+          <div class="industry-dropdown">
+            <h4>Workplace Optimization</h4>
+            <ul>
+              <li>Space utilization and desk occupancy tracking</li>
+              <li>Meeting room usage patterns and optimization</li>
+              <li>Employee movement and collaboration insights</li>
+              <li>Energy consumption optimization</li>
+              <li>Hybrid work schedule management</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="smart-cities">
+          <img src="/static/images/industries/smart-cities.png" alt="Smart Cities" class="industry-icon">
+          <h3>Smart Cities</h3>
+          <div class="industry-dropdown">
+            <h4>Urban Planning Analytics</h4>
+            <ul>
+              <li>Public space utilization monitoring</li>
+              <li>Pedestrian flow and traffic optimization</li>
+              <li>Public transport usage patterns</li>
+              <li>Tourist behavior and attraction analysis</li>
+              <li>Emergency evacuation route planning</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="food-establishments">
+          <img src="/static/images/industries/food-establishments.png" alt="Food Establishments" class="industry-icon">
+          <h3>Food Establishments</h3>
+          <div class="industry-dropdown">
+            <h4>Restaurant Analytics</h4>
+            <ul>
+              <li>Dining peak hours and table turnover rates</li>
+              <li>Menu popularity analysis</li>
+              <li>Wait time optimization and customer flow</li>
+              <li>Staff performance and service efficiency</li>
+              <li>Customer satisfaction and retention insights</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="supermarkets">
+          <img src="/static/images/industries/supermarkets.png" alt="Supermarkets" class="industry-icon">
+          <h3>Supermarkets</h3>
+          <div class="industry-dropdown">
+            <h4>Grocery Store Analytics</h4>
+            <ul>
+              <li>Aisle traffic patterns and product placement</li>
+              <li>Checkout queue management and optimization</li>
+              <li>Promotional display effectiveness</li>
+              <li>Customer journey and basket analysis</li>
+              <li>Inventory management based on demand patterns</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="universities">
+          <img src="/static/images/industries/universities.png" alt="Universities" class="industry-icon">
+          <h3>Universities</h3>
+          <div class="industry-dropdown">
+            <h4>Campus Analytics</h4>
+            <ul>
+              <li>Library and facility usage monitoring</li>
+              <li>Lecture hall occupancy optimization</li>
+              <li>Student movement patterns on campus</li>
+              <li>Event attendance and engagement tracking</li>
+              <li>Campus safety and security monitoring</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="libraries">
+          <img src="/static/images/industries/libraries.png" alt="Libraries" class="industry-icon">
+          <h3>Libraries</h3>
+          <div class="industry-dropdown">
+            <h4>Library Analytics</h4>
+            <ul>
+              <li>Section-wise visitor density and popular areas</li>
+              <li>Study space utilization and optimization</li>
+              <li>Resource usage patterns and collection management</li>
+              <li>Event and program attendance tracking</li>
+              <li>Peak hours and staffing optimization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="airports">
+          <img src="/static/images/industries/airports.png" alt="Airports" class="industry-icon">
+          <h3>Airports</h3>
+          <div class="industry-dropdown">
+            <h4>Airport Operations Analytics</h4>
+            <ul>
+              <li>Terminal crowd density and flow management</li>
+              <li>Security checkpoint wait time optimization</li>
+              <li>Retail and dining area performance</li>
+              <li>Gate utilization and passenger distribution</li>
+              <li>Staff deployment and resource allocation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="hospitals">
+          <img src="/static/images/industries/hospitals.png" alt="Hospitals" class="industry-icon">
+          <h3>Hospitals</h3>
+          <div class="industry-dropdown">
+            <h4>Healthcare Analytics</h4>
+            <ul>
+              <li>Patient flow and waiting time optimization</li>
+              <li>Emergency room capacity management</li>
+              <li>Visitor and staff movement tracking</li>
+              <li>Facility utilization and resource planning</li>
+              <li>Infection control and safety monitoring</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second carousel moving in opposite direction without dropdowns -->
+    <div class="industries-grid industries-grid-secondary">
+      <div class="industries-carousel industries-carousel-reverse">
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/retail-stores.png" alt="Retail Stores" class="industry-icon">
+          <h3>Retail Stores</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/shopping-malls.png" alt="Shopping Malls" class="industry-icon">
+          <h3>Shopping Malls</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/offices.png" alt="Offices" class="industry-icon">
+          <h3>Offices</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/smart-cities.png" alt="Smart Cities" class="industry-icon">
+          <h3>Smart Cities</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/food-establishments.png" alt="Food Establishments" class="industry-icon">
+          <h3>Food Establishments</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/supermarkets.png" alt="Supermarkets" class="industry-icon">
+          <h3>Supermarkets</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/universities.png" alt="Universities" class="industry-icon">
+          <h3>Universities</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/libraries.png" alt="Libraries" class="industry-icon">
+          <h3>Libraries</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/airports.png" alt="Airports" class="industry-icon">
+          <h3>Airports</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/hospitals.png" alt="Hospitals" class="industry-icon">
+          <h3>Hospitals</h3>
+        </div>
+        <!-- Duplicate cards for seamless scrolling -->
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/retail-stores.png" alt="Retail Stores" class="industry-icon">
+          <h3>Retail Stores</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/shopping-malls.png" alt="Shopping Malls" class="industry-icon">
+          <h3>Shopping Malls</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/offices.png" alt="Offices" class="industry-icon">
+          <h3>Offices</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/smart-cities.png" alt="Smart Cities" class="industry-icon">
+          <h3>Smart Cities</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/food-establishments.png" alt="Food Establishments" class="industry-icon">
+          <h3>Food Establishments</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/supermarkets.png" alt="Supermarkets" class="industry-icon">
+          <h3>Supermarkets</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/universities.png" alt="Universities" class="industry-icon">
+          <h3>Universities</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/libraries.png" alt="Libraries" class="industry-icon">
+          <h3>Libraries</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/airports.png" alt="Airports" class="industry-icon">
+          <h3>Airports</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/hospitals.png" alt="Hospitals" class="industry-icon">
+          <h3>Hospitals</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features-section">
+  <div class="page-container">
+    <h2 class="section-title">Features</h2>
+    <p class="section-subtitle">
+      Everything You Need to Optimize Your Store
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>AI-Powered Counting</h3>
+        <p>
+          Advanced computer vision technology accurately counts visitors in real-time,
+          eliminating manual errors and providing precise footfall data.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-ai-counting.png') }}"
+          alt="AI-Powered Counting">
+      </div>
+
+      <div class="feature-card">
+        <h3>Multi Camera Support</h3>
+        <p>
+          Connect multiple cameras throughout your store for comprehensive coverage and
+          accurate visitor tracking across all areas.
+        </p>
+        <div class="multi-camera-images">
+          <!-- <img class="feature-icon" src="{{ url_for('static', filename='images/feature-multi-camera-1.png') }}"
+            alt="Multi Camera Support"> -->
+          <img class="feature-icon" src="{{ url_for('static', filename='images/multi-camera-3.png') }}"
+            alt="Multi Camera Support 3">
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>Real-Time Analytics</h3>
+        <p>
+          Monitor footfall patterns as they happen with live dashboards and instant
+          insights for immediate decision-making.
+        </p>
+        <div class="multi-camera-images">
+          <!-- <img class="feature-icon" src="{{ url_for('static', filename='images/feature-analytics.png') }}"
+            alt="Real-Time Analytics"> -->
+          <img class="feature-icon" src="{{ url_for('static', filename='images/feature-analytics-2.png') }}"
+            alt="Advanced Analytics">
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>Visitor Demographics</h3>
+        <p>
+          Gain valuable insights into visitor demographics including age groups and
+          gender distribution for targeted marketing.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-demographics.png') }}"
+          alt="Visitor Demographics">
+      </div>
+
+      <div class="feature-card">
+        <h3>Conversion Tracking</h3>
+        <p>
+          Measure conversion rates by correlating footfall data with sales to understand
+          customer behavior patterns.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-conversion.png') }}"
+          alt="Conversion Tracking">
+      </div>
+
+      <div class="feature-card">
+        <h3>Historical Data</h3>
+        <p>
+          Access comprehensive historical data and trends to identify patterns and make
+          informed business decisions.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-historical.png') }}"
+          alt="Historical Data">
+      </div>
+
+      <div class="feature-card">
+        <h3>Mobile App</h3>
+        <p>
+          Monitor your store's performance on-the-go with our intuitive mobile
+          application for iOS and Android devices.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-mobile-app.png') }}"
+          alt="Mobile App">
+      </div>
+
+      <div class="feature-card">
+        <h3>Privacy Compliant</h3>
+        <p>
+          GDPR and privacy regulation compliant with anonymized data processing to
+          protect customer identities.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-privacy.png') }}"
+          alt="Privacy Compliant">
+      </div>
+
+      <div class="feature-card">
+        <h3>Instant Alerts</h3>
+        <p>
+          Receive real-time notifications for unusual footfall patterns, peak hours,
+          and important metrics changes.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/feature-alerts.png') }}"
+          alt="Instant Alerts">
+      </div>
+
+      <div class="feature-card">
+        <h3>Employee Attendance & IN/Out Tracking</h3>
+        <p>
+          Track employee check-in and check-out times accurately with automated attendance
+          monitoring powered by AI.
+        </p>
+        <img class="feature-icon" src="{{url_for('static',filename='images/feature-alerts.png')}}"
+          alt="Employee Attendance Tracking">
+      </div>
+
+      <div class="feature-card">
+        <h3>Customer Store Journey Path Analysis</h3>
+        <p>
+          Analyze the complete movement path of customers inside your store to understand
+          engagement zones and optimize store layout.
+        </p>
+        <img class="feature-icon" src="{{url_for('static', filename='images/feature-journey-path.png') }}"
+          alt="Customer Journey Path Analysis">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works">
+  <div class="how-container">
+    <h2 class="how-heading">How It Works</h2>
+    <p class="how-subheading">Get Started in 4 Simple Steps</p>
+    <p class="how-description">From installation to insights in less than 48 hours. Our team handles everything.</p>
+
+    <div class="how-steps-wrapper">
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #8A4FFF;">
+            <img src="{{ url_for('static', filename='images/placeholder-step1.png') }}" alt="Install Smart Cameras">
+            <div class="how-step-number">01</div>
+          </div>
+          <h3 class="how-step-title">Install Smart Cameras</h3>
+          <p class="how-step-text">Set up our AI-powered cameras in strategic locations throughout your store</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #9C6CFF;">
+            <img src="{{ url_for('static', filename='images/placeholder-step2.png') }}" alt="AI Processing">
+            <div class="how-step-number">02</div>
+          </div>
+          <h3 class="how-step-title">AI Processing</h3>
+          <p class="how-step-text">Our advanced algorithms process video feeds in real-time to count and analyze
+            visitors</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #B081FF;">
+            <img src="{{ url_for('static', filename='images/placeholder-step3.png') }}" alt="Get Insights">
+            <div class="how-step-number">03</div>
+          </div>
+          <h3 class="how-step-title">Get Insights</h3>
+          <p class="how-step-text">Access comprehensive analytics through our dashboard and mobile app</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #C59AFF;">
+            <img src="{{ url_for('static', filename='images/placeholder-step4.png') }}" alt="Optimize & Grow">
+            <div class="how-step-number">04</div>
+          </div>
+          <h3 class="how-step-title">Optimize & Grow</h3>
+          <p class="how-step-text">Use data-driven insights to improve store layout and increase conversions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section id="benefits" class="benefits-section">
+  <div class="benefits-container">
+    <div class="benefits-top">
+      <div class="benefits-image-wrapper">
+        <img src="{{ url_for('static', filename='images/image.png') }}" alt="Benefits Dashboard" class="benefits-image">
+        <div class="benefits-badge">
+          <span class="benefits-badge-icon">✓</span>
+          <span class="benefits-badge-text">Success Guaranteed</span>
+        </div>
+      </div>
+      <div class="benefits-content-right">
+        <h2 class="benefits-heading">Benefits</h2>
+        <h3 class="benefits-subheading">Drive Real Business Results</h3>
+        <p class="benefits-description">
+          Transform your retail operations with AI-powered insights that increase conversions, reduce costs, and enhance
+          customer experience. Our comprehensive analytics platform delivers measurable ROI in less than 30 days.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial Section -->
+
+<section class="testimonial-section">
+  <div class="page-container">
+    <h2 class="testimonial-heading">
+      Built With Retailers — Even Before Launch
+    </h2>
+
+    <div class="testimonial-content">
+      <blockquote class="testimonial-quote">
+        “Footzy is being crafted in collaboration with real retailers to solve real in-store challenges. From
+        understanding how customers move to knowing what drives conversions, our goal is simple — give retailers the
+        clarity they’ve never had before.”
+      </blockquote>
+
+      <div class="testimonial-author">
+        <h4>TechReFi Product Team</h4>
+        <p>AI Retail Intelligence Division</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Final CTA Section -->
+<section class="cta-section">
+  <div class="page-container">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready To Transform Your Retail Business?</h2>
+      <p class="cta-subtitle">Join thousands of retailers who are already using Footzy to optimize their operations and
+        increase revenue. Start your journey towards data-driven retail intelligence today.</p>
+      <div class="cta-buttons">
+        <button class="cta-btn primary">Get Started</button>
+        <a href="https://www.techrefi.com" class="cta-btn secondary">Contact Sales</a>
+
+      </div>
+      <div class="cta-checklist">
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span>Works with existing CCTV — no new hardware</span>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span> AI insights updated every 5 minutes</span>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span>Setup in under 30 minutes</span>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span>24/7 customer support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Handle carousel pause on hover (keep this functionality)
+    const carousels = document.querySelectorAll('.industries-carousel, .industries-carousel-reverse');
+    carousels.forEach(carousel => {
+      carousel.addEventListener('mouseenter', () => {
+        carousel.style.animationPlayState = 'paused';
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        carousel.style.animationPlayState = 'running';
+      });
+    });
+  });
+</script>
+
+{% endblock %}

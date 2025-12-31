@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footzy - AI Powered Footfall Analytics & People Counting Technology</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Footzy AI-powered footfall analytics platform provides real-time people counting, customer behavior insights, and retail intelligence for businesses. Increase conversions by up to 40%.">
+    <meta name="keywords"
+        content="footfall analytics, people counting, retail analytics, customer counting, AI analytics, store optimization, retail intelligence">
+    <meta name="author" content="TechReFi">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Footzy - AI Powered Footfall Analytics">
+    <meta property="og:description"
+        content="Transform your retail business with AI-powered footfall analytics. Real-time insights, increased conversions.">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg') }}">
+    <meta property="og:url" content="https://footzy.techrefi.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Footzy">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Footzy - AI Powered Footfall Analytics">
+    <meta name="twitter:description"
+        content="AI-powered footfall analytics for retail intelligence and customer insights.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/twitter-card.jpg') }}">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://footzy.techrefi.com">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Footzy",
+        "description": "AI-powered footfall analytics platform for retail businesses",
+        "brand": {
+            "@type": "Brand",
+            "name": "TechReFi"
+        },
+        "offers": {
+            "@type": "AggregateOffer",
+            "offerCount": "3",
+            "lowPrice": "79",
+            "highPrice": "299",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "TechReFi",
+        "url": "https://www.techrefi.com",
+        "logo": "https://techrefi.com/logo.png",
+        "sameAs": [
+            "https://www.facebook.com/share/16eyh1abVD/",
+            "https://www.linkedin.com/company/techrefi",
+            "https://www.instagram.com/techrefi_/"
+        ]
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-purple" href="/">Footzy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#industries">Industries</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#how-it-works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#benefits">Benefits</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-primary">Buy Now</a>
+                    <a href="https://www.techrefi.com" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Splash Screen -->
+    <div class="splash-screen position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+        id="splash-screen">
+        <div class="splash-content text-center text-white">
+            <div class="spinner-border mb-3" role="status"></div>
+            <h2 class="splash-title mb-2">Footzy</h2>
+            <p class="splash-tagline">AI Powered Footfall Analytics</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero bg-light-purple py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <p class="text-primary fw-bold text-uppercase small mb-2">AI Powered Footfall Analytics</p>
+                        <!-- <h1 class="display-4 fw-bold mb-3">Footfall. Conversion. Performance. All In Real Time.</h1> -->
+                        <h1 class="hero-title mb-3">
+                            Footfall. Conversion. Performance.<br>
+                            <span class="subline">All In Real Time.</span>
+                        </h1>
+
+
+                        <p class="lead text-primary fw-semibold mb-2">The Future of Retail Intelligence Starts With Your
+                            Camera</p>
+                        <p class="mb-4">Transform your retail business with AI-powered footfall analytics. Get real-time
+                            insights into customer behavior, optimize store layouts, and increase conversion rates with
+                            our cutting-edge computer vision technology.</p>
+                        <a href="#get-started" class="btn btn-primary btn-lg">Get Started</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="{{ url_for('static', filename='images/homeimage.jpeg') }}"
+                                alt="Footzy Analytics Dashboard" class="img-fluid position-relative z-1 hero-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Footfall Analytics Section -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="display-5 fw-bold mb-4">AI Powered Footfall Analytics</h2>
+                        <p class="mb-4">Transform Foot Traffic Into Sales Success, Footzy uses cutting-edge AI to
+                            accurately count and analyze customer footfall, helping retailers optimize store performance
+                            and increase conversion rates by up to 40%.</p>
+                        <a href="#" class="btn btn-primary">Get Started</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="{{ url_for('static', filename='images/analytics-mockup.png') }}"
+                            alt="Footzy Analytics Mockup" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="stat-number display-4 fw-bold text-primary">24/7</div>
+                        <div class="stat-label fs-5">Monitoring</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-number display-4 fw-bold text-primary">98%</div>
+                        <div class="stat-label fs-5">Accuracy Rate</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-number display-4 fw-bold text-primary">50%</div>
+                        <div class="stat-label fs-5">Conversion Rates</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="py-5 bg-light">
+            <div class="container text-center">
+                <h2 class="display-5 fw-bold mb-4">See Footzy in Action</h2>
+                <p class="lead mb-5">Watch how our AI-powered analytics transform your retail business with real-time
+                    insights and automated customer counting.</p>
+                <div class="ratio ratio-16x9">
+                    <video class="rounded shadow" autoplay muted loop playsinline
+                        poster="{{ url_for('static', filename='images/video-poster.jpg') }}">
+                        <source src="{{ url_for('static', filename='videos/footzy-demo.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section id="industries" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-3">Built For Every Industry</h2>
+                <p class="text-center lead mb-5">Our versatile footfall analytics solution adapts to your specific
+                    industry needs, providing tailored insights that drive growth and efficiency across various business
+                    sectors.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/retail-stores.png" alt="Retail Stores" class="mb-3"
+                                    height="80">
+                                <h5 class="card-title">Retail Stores</h5>
+                                <p class="card-text">Customer footfall tracking, store layout optimization, and
+                                    conversion rate monitoring.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/shopping-malls.png" alt="Shopping Malls"
+                                    class="mb-3" height="80">
+                                <h5 class="card-title">Shopping Malls</h5>
+                                <p class="card-text">Zone-wise visitor density, tenant performance comparison, and event
+                                    impact measurement.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/offices.png" alt="Offices" class="mb-3" height="80">
+                                <h5 class="card-title">Offices</h5>
+                                <p class="card-text">Space utilization tracking, meeting room optimization, and hybrid
+                                    work management.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/smart-cities.png" alt="Smart Cities" class="mb-3"
+                                    height="80">
+                                <h5 class="card-title">Smart Cities</h5>
+                                <p class="card-text">Public space monitoring, pedestrian flow optimization, and
+                                    emergency planning.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/food-establishments.png" alt="Food Establishments"
+                                    class="mb-3" height="80">
+                                <h5 class="card-title">Food Establishments</h5>
+                                <p class="card-text">Peak hour analysis, menu popularity tracking, and service
+                                    efficiency optimization.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/supermarkets.png" alt="Supermarkets" class="mb-3"
+                                    height="80">
+                                <h5 class="card-title">Supermarkets</h5>
+                                <p class="card-text">Aisle traffic patterns, checkout optimization, and inventory
+                                    management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-3">Features</h2>
+                <p class="text-center lead mb-5">Everything You Need to Optimize Your Store</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/feature-ai-counting.png') }}"
+                                    alt="AI-Powered Counting" class="mb-3" height="80">
+                                <h5 class="card-title">AI-Powered Counting</h5>
+                                <p class="card-text">Advanced computer vision technology accurately counts visitors in
+                                    real-time, eliminating manual errors.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <div class="d-flex justify-content-center mb-3">
+                                    <!-- <img src="{{ url_for('static', filename='images/feature-multi-camera-1.png') }}"
+                                        alt="Multi Camera Support" height="80" class="me-2"> -->
+                                    <img src="{{ url_for('static', filename='images/multi-camera-3.png') }}"
+                                        alt="Multi Camera Support" height="80">
+                                </div>
+                                <h5 class="card-title">Multi Camera Support</h5>
+                                <p class="card-text">Connect multiple cameras throughout your store for comprehensive
+                                    coverage and accurate visitor tracking.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <div class="d-flex justify-content-center mb-3">
+                                    <!-- <img src="{{ url_for('static', filename='images/feature-analytics.png') }}"
+                                        alt="Real-Time Analytics" height="80" class="me-2"> -->
+                                    <img src="{{ url_for('static', filename='images/feature-analytics-2.png') }}"
+                                        alt="Advanced Analytics" height="80">
+                                </div>
+                                <h5 class="card-title">Real-Time Analytics</h5>
+                                <p class="card-text">Monitor footfall patterns as they happen with live dashboards and
+                                    instant insights for immediate decision-making.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/feature-demographics.png') }}"
+                                    alt="Visitor Demographics" class="mb-3" height="80">
+                                <h5 class="card-title">Visitor Demographics</h5>
+                                <p class="card-text">Gain valuable insights into visitor demographics including age
+                                    groups and gender distribution for targeted marketing.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/feature-conversion.png') }}"
+                                    alt="Conversion Tracking" class="mb-3" height="80">
+                                <h5 class="card-title">Conversion Tracking</h5>
+                                <p class="card-text">Measure conversion rates by correlating footfall data with sales to
+                                    understand customer behavior patterns.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/feature-historical.png') }}"
+                                    alt="Historical Data" class="mb-3" height="80">
+                                <h5 class="card-title">Historical Data</h5>
+                                <p class="card-text">Access comprehensive historical data and trends to identify
+                                    patterns and make informed business decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/feature-alerts.png') }}"
+                                    alt="Employee Attendance Tracking" class="mb-3" height="80">
+                                <h5 class="card-title">Employee Attendance & IN/Out Tracking</h5>
+                                <p class="card-text">
+                                    Track employee check-in and check-out times accurately with automated
+                                    attendance monitoring powered by AI.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/feature-journey-path.png') }}"
+                                    alt="Customer Journey Path Analysis" class="mb-3" height="80">
+                                <h5 class="card-title">Customer Store Journey Path Analysis</h5>
+                                <p class="card-text">
+                                    Analyze the complete movement path of customers inside your store to understand
+                                    engagement zones and optimize store layout.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </section>
+        <!-- Conversion Insights Section (New - Code Based Pie Chart) -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <!-- LEFT TEXT -->
+                    <div class="col-md-6">
+                        <h2 class="fw-bold mb-4">Unlock Your Store’s True Potential</h2>
+
+                        <ul class="list-unstyled">
+                            <li class="mb-3 d-flex">
+                                <span class="text-success fw-bold me-2">✔</span>
+                                <p class="mb-0">
+                                    <strong>Eliminate Expensive Hardware</strong><br>
+                                    Use existing CCTV infrastructure — no extra cost.
+                                </p>
+                            </li>
+
+                            <li class="mb-3 d-flex">
+                                <span class="text-success fw-bold me-2">✔</span>
+                                <p class="mb-0">
+                                    <strong>Integrate with POS Systems</strong><br>
+                                    Combine footfall + sales data for accurate insights.
+                                </p>
+                            </li>
+
+                            <li class="mb-3 d-flex">
+                                <span class="text-success fw-bold me-2">✔</span>
+                                <p class="mb-0">
+                                    <strong>Calculate True Conversion Rate</strong><br>
+                                    Get your real-time Visitor-to-Buyer ratio.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- RIGHT PIE CHART -->
+                    <div class="col-md-6 text-center">
+                        <canvas id="conversionPieChart" width="400" height="400"></canvas>
+                        <p class="mt-2 text-muted">Typical Store: Visitor to Buyer Conversion</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-3">How It Works</h2>
+                <p class="text-center lead mb-2">Get Started in 4 Simple Steps</p>
+                <p class="text-center mb-5">From installation to insights in less than 48 hours. Our team handles
+                    everything.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-primary text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/placeholder-step1.png') }}"
+                                        alt="Install Smart Cameras" height="60">
+                                </div>
+                                <span class="badge bg-light text-primary rounded-circle p-2 mb-3">01</span>
+                                <h5 class="card-title">Install Smart Cameras</h5>
+                                <p class="card-text text-white">Set up our AI-powered cameras in strategic locations
+                                    throughout
+                                    your store</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-purple text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/placeholder-step2.png') }}"
+                                        alt="AI Processing" height="60">
+                                </div>
+                                <span class="badge bg-light text-black rounded-circle p-2 mb-3">02</span>
+                                <h5 class="card-title text-black">AI Processing</h5>
+                                <p class="card-text text-black">Our advanced algorithms process video feeds in
+                                    real-time
+                                    to count
+                                    and analyze visitors</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-info text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/placeholder-step3.png') }}"
+                                        alt="Get Insights" height="60">
+                                </div>
+                                <span class="badge bg-light text-info rounded-circle p-2 mb-3">03</span>
+                                <h5 class="card-title">Get Insights</h5>
+                                <p class="card-text">Access comprehensive analytics through our dashboard and mobile
+                                    app
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-success text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/placeholder-step4.png') }}"
+                                        alt="Optimize & Grow" height="60">
+                                </div>
+                                <span class="badge bg-light text-success rounded-circle p-2 mb-3">04</span>
+                                <h5 class="card-title">Optimize & Grow</h5>
+                                <p class="card-text text-white">Use data-driven insights to improve store layout and
+                                    increase
+                                    conversions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="benefits" class="py-5 bg-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="{{ url_for('static', filename='images/image.png') }}" alt="Benefits Dashboard"
+                                class="img-fluid rounded shadow">
+                            <div
+                                class="position-absolute bottom-0 end-0 bg-white rounded shadow p-3 d-flex align-items-center">
+                                <span class="text-success me-2">✓</span>
+                                <span class="fw-semibold">Success Guaranteed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="display-5 fw-bold mb-3">Benefits</h2>
+                        <h3 class="h4 text-primary mb-3">Drive Real Business Results</h3>
+                        <p class="mb-4">Transform your retail operations with AI-powered insights that increase
+                            conversions, reduce costs, and enhance customer experience. Our comprehensive analytics
+                            platform delivers measurable ROI in less than 30 days.</p>
+
+                        <div class="d-flex mb-3">
+                            <span class="text-primary me-3">✓</span>
+                            <div>Increase conversion rates by up to 40%</div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <span class="text-primary me-3">✓</span>
+                            <div>Optimize staff scheduling based on traffic patterns</div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <span class="text-primary me-3">✓</span>
+                            <div>Improve store layout for better customer flow</div>
+                        </div>
+                        <div class="d-flex">
+                            <span class="text-primary me-3">✓</span>
+                            <div>Measure marketing campaign effectiveness</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-5">Built With Retailers — Even Before Launch</h2>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card border-0 bg-white shadow-sm">
+                            <div class="card-body p-5 text-center">
+                                <blockquote class="blockquote mb-4">
+                                    <p class="fs-4 fst-italic">"Footzy is being crafted in collaboration with real
+                                        retailers to solve real in-store challenges. From understanding how
+                                        customers
+                                        move to knowing what drives conversions, our goal is simple — give retailers
+                                        the
+                                        clarity they've never had before."</p>
+                                </blockquote>
+                                <div class="mt-4">
+                                    <h5 class="mb-1">TechReFi Product Team</h5>
+                                    <p class="text-muted">AI Retail Intelligence Division</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-5 bg-primary text-white">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h2 class="display-5 fw-bold mb-4">Ready To Transform Your Retail Business?</h2>
+                        <p class="lead mb-4 text-white">
+                            Join thousands of retailers who are already using Footzy to optimize their
+                            operations and increase revenue. Start your journey towards data-driven
+                            retail intelligence today.
+                        </p>
+
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5">
+                            <a href="#" class="btn btn-light btn-lg px-4">Get Started</a>
+                            <a href="https://www.techrefi.com" class="btn btn-outline-light btn-lg px-4">Contact
+                                Sales</a>
+                        </div>
+
+                        <div class="row justify-content-center">
+                            <div class="col-md-10">
+                                <div class="row g-3">
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-success me-2">✓</span>
+                                            <span>Works with existing CCTV</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-success me-2">✓</span>
+                                            <span>AI insights every 5 minutes</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-success me-2">✓</span>
+                                            <span>Setup in under 30 minutes</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-success me-2">✓</span>
+                                            <span>24/7 customer support</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="h4 mb-3">Footzy</h3>
+                    <p class="text-light">AI-powered footfall analytics transforming retail intelligence through
+                        advanced computer vision technology.</p>
+                </div>
+                <div class="col-lg-2">
+                    <h4 class="h5 mb-3">Product</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/#features" class="text-light text-decoration-none">Features</a></li>
+                        <li class="mb-2"><a href="/#how-it-works" class="text-light text-decoration-none">How It
+                                Works</a></li>
+                        <li class="mb-2"><a href="/pricing" class="text-light text-decoration-none">Pricing</a></li>
+                        <li><a href="/#industries" class="text-light text-decoration-none">Industries</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h4 class="h5 mb-3">Company</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="https://www.techrefi.com/#about"
+                                class="text-light text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="https://www.techrefi.com/contact/careers"
+                                class="text-light text-decoration-none">Careers</a></li>
+                        <li class="mb-2"><a href="https://www.techrefi.com/contact/blog"
+                                class="text-light text-decoration-none">Blog</a></li>
+                        <li><a href="https://www.techrefi.com/#team" class="text-light text-decoration-none">Our
+                                Team</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="h5 mb-3">Connect</h4>
+                    <div class="mb-3">
+                        <p class="mb-1">1st Floor, 69-B Main Blvd Gulberg,</p>
+                        <p class="mb-1">Block H Gulberg 2, Lahore</p>
+                        <p class="mb-1">Punjab, Pakistan</p>
+                        <p class="mb-1">Phone: <a href="tel:+923004692052" class="text-light">+92 300-4692052</a></p>
+                        <p>Email: <a href="mailto:contactus@techrefi.com" class="text-light">contactus@techrefi.com</a>
+                        </p>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/share/16eyh1abVD/" class="text-light"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/company/techrefi" class="text-light"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/techrefi_/" class="text-light"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p class="mb-2 mb-md-0">&copy; 2025 Footzy. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-light text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+                    <a href="#" class="text-light text-decoration-none">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+        // Hide splash screen after page load
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                document.getElementById('splash-screen').classList.add('d-none');
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
